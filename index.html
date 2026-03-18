@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NUERA | Digital Agency</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;800&display=swap');
+        :root { --bg-slate: #0b0f19; --accent-blue: #00f0ff; --accent-purple: #b026ff; }
+        body { background-color: var(--bg-slate); color: #fff; font-family: 'Inter', sans-serif; overflow-x: hidden; margin: 0; padding: 0; }
+        
+        #physics-container { width: 100%; height: 100vh; position: relative; overflow: hidden; background: radial-gradient(circle at center, #1b273f 0%, #0b0f19 100%); }
+        #physics-canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; }
+        .hero-content { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 10; text-align: center; pointer-events: none; width: 90%; max-width: 800px; }
+        .hero-title { font-size: clamp(3.5rem, 8vw, 6rem); font-weight: 800; background: linear-gradient(to right, var(--accent-blue), var(--accent-purple)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-transform: uppercase; letter-spacing: 0.15em; filter: drop-shadow(0 0 20px rgba(0,240,255,0.3)); margin-bottom: 0.5rem; }
+        .hero-subtitle { font-size: clamp(1rem, 3vw, 1.5rem); color: #94a3b8; letter-spacing: 0.05em; }
+        
+        .glass-card { background: rgba(15, 23, 42, 0.4); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.05); box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3); transition: transform 0.4s ease, border-color 0.4s ease; border-radius: 1.5rem; }
+        .glass-card:hover { transform: translateY(-5px); border-color: rgba(0, 240, 255, 0.2); }
+        .text-gradient { background: linear-gradient(to right, var(--accent-blue), var(--accent-purple)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        
+        nav { position: fixed; top: 0; width: 100%; padding: 1.5rem 2rem; z-index: 50; display: flex; justify-content: space-between; align-items: center; background: rgba(11, 15, 25, 0.7); backdrop-filter: blur(12px); border-bottom: 1px solid #1e293b; }
+        .nav-logo { font-weight: 800; font-size: 1.5rem; letter-spacing: 2px; text-shadow: 0 0 10px rgba(0,240,255,0.5); }
+        .nav-links a { color: #cbd5e1; margin-left: 2rem; font-weight: 500; font-size: 0.9rem; text-transform: uppercase; transition: color 0.3s; }
+        .nav-links a:hover { color: var(--accent-blue); }
+        
+        .glow-button { background: linear-gradient(45deg, var(--accent-blue), var(--accent-purple)); color: white; padding: 0.75rem 2rem; border-radius: 9999px; font-weight: 600; border: none; transition: transform 0.3s, box-shadow 0.3s; box-shadow: 0 0 15px rgba(0,240,255,0.3); cursor: pointer; }
+        .glow-button:hover { box-shadow: 0 0 25px rgba(176,38,255,0.5); transform: scale(1.02); }
+        
+        @media (max-width: 768px) { .nav-links { display: none; } nav { justify-content: center; } }
+    </style>
+</head>
+<body class="bg-slate-900">
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-logo">NUERA</div>
+        <div class="nav-links">
+            <a href="#strategies">Strategies</a>
+            <a href="#quick-services">Design</a>
+            <a href="#pricing">Pricing</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Anti-Gravity Hero Container -->
+    <section id="physics-container">
+        <canvas id="physics-canvas"></canvas>
+        <div class="hero-content">
+            <h1 class="hero-title">NUERA</h1>
+            <p class="hero-subtitle">Elevating Brands Beyond Gravity.</p>
+        </div>
+    </section>
+
+    <!-- Proven Growth Strategies (Feather Touch Cura Data) -->
+    <section id="strategies" class="py-24 px-6 max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl md:text-5xl font-bold mb-4">Proven <span class="text-gradient">Growth Strategies</span></h2>
+            <p class="text-gray-400">Data-driven GMB SEO tactics based on our 'Feather Touch Cura' analysis.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="glass-card p-8">
+                <div class="text-accent-blue text-4xl font-black mb-4">A</div>
+                <h3 class="text-xl font-bold mb-2">Local Dominance</h3>
+                <p class="text-sm text-accent-blue italic mb-4">Ex: #1 for Curtains in Kavundampalayam</p>
+                <p class="text-gray-300 text-sm leading-relaxed">Targeting highly specific local keywords to establish absolute authority in your immediate vicinity, converting nearby searches into loyal customers.</p>
+            </div>
+            <div class="glass-card p-8">
+                <div class="text-accent-purple text-4xl font-black mb-4">B</div>
+                <h3 class="text-xl font-bold mb-2">Niche Targeting</h3>
+                <p class="text-sm text-accent-purple italic mb-4">Ex: #1 for Music Classes in Singaperumal Koil</p>
+                <p class="text-gray-300 text-sm leading-relaxed">Filtering out broad noise by hyper-focusing on specialized services in under-served areas, driving high-intent leads that directly convert.</p>
+            </div>
+            <div class="glass-card p-8 border border-teal-500/30">
+                <div class="text-teal-400 text-4xl font-black mb-4">C</div>
+                <h3 class="text-xl font-bold mb-2">Area Expansion</h3>
+                <p class="text-sm text-teal-400 italic mb-4">Ex: Targeting Thudiyalur and HSR Layout</p>
+                <p class="text-gray-300 text-sm leading-relaxed">Systematic boundary pushing using location-based landing pages and optimized signals to capture market share in neighboring high-value districts.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Services / Logo -->
+    <section id="quick-services" class="py-16 px-6 bg-slate-950/50">
+        <div class="max-w-4xl mx-auto glass-card p-10 flex flex-col md:flex-row items-center justify-between border-t border-accent-blue/20">
+            <div class="mb-8 md:mb-0 md:mr-8 flex-1">
+                <h3 class="text-3xl font-bold mb-3">Premium Logo <span class="text-gradient">Design</span></h3>
+                <p class="text-gray-400 mb-6">Professional, striking brand identities delivered with complete master source files.</p>
+                <ul class="text-sm text-gray-300 space-y-3 font-medium">
+                    <li class="flex items-center"><svg class="w-4 h-4 mr-2 text-accent-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> High-Resolution Formats (PNG, JPG, SVG)</li>
+                    <li class="flex items-center"><svg class="w-4 h-4 mr-2 text-accent-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Full Vector Source Files (<span class="text-accent-purple ml-1 mr-1">.AI</span> & <span class="text-accent-blue ml-1">.PSD</span>)</li>
+                    <li class="flex items-center"><svg class="w-4 h-4 mr-2 text-accent-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Unlimited Minor Revisions</li>
+                </ul>
+            </div>
+            <div class="text-center bg-slate-900/50 p-6 rounded-2xl border border-slate-700/50 min-w-[250px]">
+                <div class="text-4xl font-extrabold text-white mb-1">₹3,600</div>
+                <p class="text-xs text-gray-400 mb-6 uppercase tracking-wider">One-time payment</p>
+                <button class="glow-button w-full">Start Design</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- The 3L Pricing Section -->
+    <section id="pricing" class="py-24 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">The <span class="text-gradient">3L Pricing</span> Table</h2>
+                <p class="text-gray-400">Scalable digital marketing tiers for aggressive growth.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Silver -->
+                <div class="glass-card p-10 bg-slate-800/20">
+                    <h3 class="text-2xl font-bold mb-2">Silver</h3>
+                    <p class="text-gray-400 text-sm mb-6">Essential Local Presence</p>
+                    <div class="text-4xl font-extrabold mb-8">₹4,999<span class="text-lg text-gray-500 font-normal">/mo</span></div>
+                    <ul class="space-y-4 mb-10 text-gray-300 text-sm">
+                        <li>✓ Basic GMB Optimization</li>
+                        <li>✓ Foundational Local SEO</li>
+                        <li>✓ Monthly Reporting</li>
+                    </ul>
+                    <button class="w-full py-4 rounded-xl bg-slate-800 hover:bg-slate-700 font-semibold border border-slate-600 transition">Select Silver</button>
+                </div>
+                <!-- Gold -->
+                <div class="glass-card p-10 border border-accent-blue relative transform md:-translate-y-4 shadow-[0_0_30px_rgba(0,240,255,0.1)]">
+                    <div class="absolute top-0 right-0 bg-gradient-to-r from-accent-blue to-accent-purple text-xs font-bold px-4 py-1.5 rounded-bl-xl tracking-wider">POPULAR</div>
+                    <h3 class="text-2xl font-bold mb-2">Gold</h3>
+                    <p class="text-accent-blue text-sm mb-6">Aggressive Scale</p>
+                    <div class="text-4xl font-extrabold mb-8">₹19,999<span class="text-lg text-gray-500 font-normal">/mo</span></div>
+                    <ul class="space-y-4 mb-10 text-gray-300 text-sm">
+                        <li>✓ Advanced GMB Strategies</li>
+                        <li>✓ Meta Ads Management</li>
+                        <li>✓ Custom Landing Pages</li>
+                        <li>✓ Priority Support</li>
+                    </ul>
+                    <button class="w-full py-4 rounded-xl bg-gradient-to-r from-accent-blue to-accent-purple font-bold hover:shadow-[0_0_20px_rgba(176,38,255,0.4)] transition">Select Gold</button>
+                    <!-- Internal glow -->
+                    <div class="absolute -bottom-10 -right-10 w-32 h-32 bg-[#00f0ff] opacity-10 rounded-full blur-2xl pointer-events-none"></div>
+                </div>
+                <!-- Platinum -->
+                <div class="glass-card p-10 bg-slate-800/20">
+                    <h3 class="text-2xl font-bold mb-2">Platinum</h3>
+                    <p class="text-gray-400 text-sm mb-6">Total Market Dominance</p>
+                    <div class="text-4xl font-extrabold mb-8">₹45,000<span class="text-lg text-accent-purple font-normal">+</span></div>
+                    <ul class="space-y-4 mb-10 text-gray-300 text-sm">
+                        <li>✓ Full SaaS / Web App Dev</li>
+                        <li>✓ Omnichannel Marketing</li>
+                        <li>✓ Complete Branding Suite</li>
+                        <li>✓ 24/7 Dedicated Account Rep</li>
+                    </ul>
+                    <button class="w-full py-4 rounded-xl bg-slate-800 hover:bg-slate-700 font-semibold border border-slate-600 transition">Custom Plan</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & WhatsApp Section -->
+    <section id="contact" class="py-24 px-6 max-w-3xl mx-auto mb-10">
+        <div class="glass-card p-10 md:p-14 text-center border border-slate-700">
+            <h2 class="text-4xl font-bold mb-4">Ready to <span class="text-gradient">Launch?</span></h2>
+            <p class="text-gray-400 mb-10 text-lg">Reach out instantly via WhatsApp to start your project. We're ready when you are.</p>
+            
+            <a href="https://wa.me/919876543210?text=Hi%20NUERA%20team!%20I'm%20interested%20in%20your%20digital%20marketing%20services." target="_blank" class="inline-flex items-center justify-center w-full md:w-auto text-lg py-4 px-10 rounded-full bg-gradient-to-r from-green-500 to-emerald-600 text-white font-bold shadow-[0_0_20px_rgba(16,185,129,0.3)] hover:shadow-[0_0_30px_rgba(16,185,129,0.5)] transform hover:scale-105 transition-all">
+                <svg class="w-7 h-7 mr-3" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+                Chat on WhatsApp
+            </a>
+            <p class="text-sm text-gray-500 mt-6 tracking-wide uppercase">We usually respond within minutes.</p>
+        </div>
+    </section>
+
+    <footer class="border-t border-slate-800 py-8 text-center text-slate-500 text-sm bg-slate-950">
+        <p>&copy; 2026 NUERA Digital Agency. All rights reserved.</p>
+    </footer>
+
+    <!-- Matter.js Physics Engine Script -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const Engine = Matter.Engine, Render = Matter.Render, Runner = Matter.Runner,
+                  MouseConstraint = Matter.MouseConstraint, Mouse = Matter.Mouse,
+                  World = Matter.World, Bodies = Matter.Bodies, Body = Matter.Body;
+
+            // Engine with negative gravity (floating up)
+            const engine = Engine.create({ gravity: { x: 0, y: -0.15, scale: 0.001 } });
+            const world = engine.world;
+
+            const container = document.getElementById('physics-container');
+            const canvas = document.getElementById('physics-canvas');
+            let width = container.clientWidth;
+            let height = container.clientHeight;
+
+            const render = Render.create({
+                canvas: canvas,
+                engine: engine,
+                options: { width, height, background: 'transparent', wireframes: false, pixelRatio: window.devicePixelRatio }
+            });
+
+            Render.run(render);
+            Runner.run(Runner.create(), engine);
+
+            let walls = [];
+            function createWalls() {
+                if (walls.length > 0) World.remove(world, walls);
+                const opts = { isStatic: true, render: { visible: false } };
+                walls = [
+                    Bodies.rectangle(width/2, -50, width, 100, opts), // Top
+                    Bodies.rectangle(width/2, height+50, width, 100, opts), // Bottom
+                    Bodies.rectangle(width+50, height/2, 100, height, opts), // Right
+                    Bodies.rectangle(-50, height/2, 100, height, opts) // Left
+                ];
+                World.add(world, walls);
+            }
+            createWalls();
+
+            const allLabels = ['GMB SEO', 'Meta Ads', 'SaaS', 'Web Design', 'Logos'];
+            const mobileLabels = ['GMB SEO', 'Web Design', 'SaaS'];
+            let nodes = [];
+
+            function createNodes() {
+                if (nodes.length > 0) World.remove(world, nodes);
+                nodes = [];
+                const isMobile = window.innerWidth <= 768;
+                const activeLabels = isMobile ? mobileLabels : allLabels;
+                const baseRadius = isMobile ? 55 : 75;
+
+                activeLabels.forEach((label, i) => {
+                    const x = Math.random() * (width - 150) + 75;
+                    const y = height + Math.random() * 200; 
+                    const strokeColor = i % 2 === 0 ? '#00f0ff' : '#b026ff';
+                    const node = Bodies.circle(x, y, baseRadius, {
+                        restitution: 0.6, frictionAir: 0.02, density: 0.04,
+                        render: { fillStyle: 'rgba(15, 23, 42, 0.8)', strokeStyle: strokeColor, lineWidth: 3 },
+                        label: label
+                    });
+                    nodes.push(node);
+                });
+                World.add(world, nodes);
+            }
+            createNodes();
+
+            // Render custom text over nodes
+            Matter.Events.on(render, 'afterRender', () => {
+                const ctx = render.context;
+                ctx.font = "600 15px Inter, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillStyle = "#ffffff";
+                nodes.forEach(body => {
+                    ctx.translate(body.position.x, body.position.y);
+                    ctx.rotate(body.angle);
+                    ctx.fillText(body.label, 0, 0);
+                    ctx.rotate(-body.angle);
+                    ctx.translate(-body.position.x, -body.position.y);
+                });
+            });
+
+            // Make nodes draggable
+            const mouse = Mouse.create(render.canvas);
+            const mouseConstraint = MouseConstraint.create(engine, { mouse, constraint: { stiffness: 0.2, render: { visible: false } } });
+            World.add(world, mouseConstraint);
+            render.mouse = mouse;
+
+            // Allow normal page scrolling on touch devices
+            mouseConstraint.mouse.element.removeEventListener("mousewheel", mouseConstraint.mouse.mousewheel);
+            mouseConstraint.mouse.element.removeEventListener("DOMMouseScroll", mouseConstraint.mouse.mousewheel);
+
+            // Responsive bounds
+            let resizeTimeout;
+            window.addEventListener('resize', () => {
+                clearTimeout(resizeTimeout);
+                resizeTimeout = setTimeout(() => {
+                    width = container.clientWidth; height = container.clientHeight;
+                    render.canvas.width = width; render.canvas.height = height; 
+                    render.options.width = width; render.options.height = height;
+                    createWalls();
+                    if (nodes.length !== (window.innerWidth <= 768 ? mobileLabels.length : allLabels.length)) {
+                        createNodes();
+                    } else {
+                        nodes.forEach(body => {
+                            if (body.position.x > width || body.position.x < 0) Body.setPosition(body, { x: width/2, y: height/2 });
+                        });
+                    }
+                }, 250);
+            });
+        });
+    </script>
+</body>
+</html>
